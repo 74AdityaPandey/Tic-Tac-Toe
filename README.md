@@ -1,2 +1,3 @@
-# Multi Player Tic-Tac-Toe
-Learning Full Stack Development by building a Multiplayer Tic Tac Toe game from scratch.
+# Tic-Tac-Toe
+
+A two-player Tic Tac Toe game built with HTML, CSS and JavaScript while learning JavaScript.
