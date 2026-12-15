@@ -18,9 +18,18 @@ const winPatterns = [
     [6,7,8]
 ];
 
+let count = 0;
+
+const resetGame = () => {
+    turnO = true;
+    enableBoxes();
+    msgContainer.classList.add("hide");
+    count = 0;
+}
+
 boxes.forEach((box) => {
     box.addEventListener("click",() => {
-        console.log("Box was clicked");
+        count++;
         if(turnO){
             box.innerText = "O";
             turnO = false;
@@ -32,16 +41,33 @@ boxes.forEach((box) => {
 
         checkWinner();
     })
-})
-
-resetBtn.addEventListener("click",() => {
-    console.log("Reset button is clicked");
 });
 
+
+const disableBoxes = () => {
+    for (let box of boxes){
+        box.disabled = true;
+    }
+};
+
+
+const enableBoxes = () => {
+    for (let box of boxes){
+        box.disabled = false;
+        box.innerText = ""
+    }
+};
+
 const showWinner = (winner) => {
-    msg.innerHTML = `Congratulations! Winner is ${winner}`;
+    msg.innerText = `Congratulations! Winner is ${winner}`;
     msgContainer.classList.remove("hide");
+    disableBoxes();
 }
+
+const showDraw = () => {
+    msg.innerText = "Match Draws";
+    msgContainer.classList.remove("hide");
+};
 
 const checkWinner = () => {
     for(let pattern of winPatterns){
@@ -49,11 +75,16 @@ const checkWinner = () => {
         let pos2Val = boxes[pattern[1]].innerText;
         let pos3Val = boxes[pattern[2]].innerText;
 
-        if(pos1Val != "" && pos2Val != "" && pos3Val != ""){
-            if(pos1Val === pos2Val && pos2Val === pos3Val){
-                console.log("Winner",pos1Val);
-                showWinner(pos1Val);
-            }
+        if(pos1Val != "" && pos1Val === pos2Val && pos2Val === pos3Val){
+            showWinner(pos1Val);
+            return;
         }
     }
+
+    if(count === 9){
+        showDraw();
+    }
 };
+
+newGameBtn.addEventListener("click",resetGame);
+resetBtn.addEventListener("click",resetGame);
