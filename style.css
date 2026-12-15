@@ -61,7 +61,8 @@ body{
 }
 
 #msg{
-    color: #ffffc7;
+    padding: 22px;
+    color: yellow;
     font-size: 5vmin;
 }
 
@@ -71,4 +72,13 @@ body{
 
 .hide{
     display: none;
+}
+
+
+.box.x{
+    color: blue;
+}
+
+.box.o{
+    color: #b0413e;
 }

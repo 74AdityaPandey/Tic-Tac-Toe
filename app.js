@@ -4,7 +4,7 @@ let newGameBtn = document.querySelector("#new-btn");
 let msgContainer = document.querySelector(".msg-container");
 let msg = document.querySelector("#msg");
 
-let turnO = true; //playerX, playerO
+let turnX = true; //playerX, playerO
 
 
 const winPatterns = [
@@ -21,7 +21,7 @@ const winPatterns = [
 let count = 0;
 
 const resetGame = () => {
-    turnO = true;
+    turnX = true;
     enableBoxes();
     msgContainer.classList.add("hide");
     count = 0;
@@ -30,12 +30,14 @@ const resetGame = () => {
 boxes.forEach((box) => {
     box.addEventListener("click",() => {
         count++;
-        if(turnO){
-            box.innerText = "O";
-            turnO = false;
-        }else{
+        if(turnX){
             box.innerText = "X";
-            turnO = true;
+            box.classList.add("x");
+            turnX = false;
+        }else{
+            box.innerText = "O";
+            box.classList.add("o");
+            turnX = true;
         }
         box.disabled = true;
 
@@ -55,6 +57,7 @@ const enableBoxes = () => {
     for (let box of boxes){
         box.disabled = false;
         box.innerText = ""
+        box.classList.remove("x","o");
     }
 };
 
