@@ -2,6 +2,9 @@
 
 A two-player Tic Tac Toe game built with HTML, CSS and JavaScript.
 
+Live demo: https://74adityapandey.github.io/Tic-Tac-Toe/
+
+
 ![Screenshot](screenshot.png)
 
 ## Features
